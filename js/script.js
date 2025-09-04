@@ -22,7 +22,7 @@ function isSSDSizeCorrect (size) {
 };
 
 function isFileSizeCorrect (size) {
-	while (!Number.isFinite(size) || size <= 0) {
+	while (!Number.isFinite(size) || size <= 0 || isNaN(size)) {
 				size = +prompt("Your file size value is incorrect! It should be a positive number above zero! What is your correct file size in MB?", 256);
 	}
 	return size;
@@ -66,3 +66,70 @@ else {
 };
 
 alert(`Your SSD can hold ${filesQuantityInt} files. And it still has ${freeSpaceLeft}MB of free space!`);
+
+/* Normal Task 1 */
+
+function isCashCorrect(cash) {
+	while (!Number.isFinite(cash) || cash < 0 || isNaN(cash)) {
+				cash = +prompt("Your wallet cash value is incorrect! It should be a positive number... or zero sometimes! What do your really have in your wallet in hryvnias? I don't asking you about the $.", walletCashQuantity);
+	}
+	return cash;
+};
+
+function isPriceCorrect(price) {
+	while (!Number.isFinite(price) || price <= 0 || isNaN(price)) {
+				size = +prompt(`The price value you entered for ${productName} is incorrect! It should be a positive number above zero! What is the correct price in hryvnias?`, purchasePrice);
+	}
+	return price;
+};
+
+function calculatePurchaseQuantity(cash, price) {
+	purchaseQuantity = parseFloat((cash / price).toFixed(2));
+	console.log(purchaseQuantity);
+	purchaseQuantityInt = Math.floor(purchaseQuantity);
+	console.log(purchaseQuantityInt);
+	freeWalletCash = cash - purchaseQuantityInt * price;
+	console.log(freeWalletCash);
+	if (!freeWalletCash) {
+		freeWalletCash = freeWalletCash;
+	}
+
+};
+
+let walletCashQuantity = 20000;
+let purchasePrice = 15000;
+let productName = "JW Blue Label";
+let purchaseQuantity;
+let purchaseQuantityInt;
+let freeWalletCash;
+
+walletCashQuantity = +prompt(`How much money is still left in your wallet, Ivan? In hryvnias, not in dollars!`, walletCashQuantity);
+console.log(walletCashQuantity);
+
+const WALLET_CASH = isCashCorrect(walletCashQuantity);
+console.log(WALLET_CASH);
+
+purchasePrice = isPriceCorrect(+prompt(`Is this correct cost of the ${productName}, Ivan? 15,000 hryven?`, purchasePrice));
+console.log(purchasePrice);
+
+
+calculatePurchaseQuantity(WALLET_CASH, purchasePrice);
+console.log(purchaseQuantity);
+
+if (freeWalletCash > 0 && purchaseQuantityInt > 0) {
+	alert(`Your can purchase ${purchaseQuantityInt} bottles! And you still have ${freeWalletCash} UAH pocket cash in your wallet!`);
+}
+else if (freeWalletCash == 0 && purchaseQuantityInt > 0) {
+	alert(`Your can purchase ${purchaseQuantityInt} bottles! But you don't have any pocket cash in your wallet any more :( `);
+}
+else if (freeWalletCash >= 25 && purchaseQuantityInt <= 0 ) {
+	alert(`Your don't have enough money to purchase ${productName}! But you still have ${freeWalletCash} UAH in your wallet to buy some beer :) `);
+}
+else if (freeWalletCash >= 1 && purchaseQuantityInt == 0) {
+	alert(`Your don't have enough money to purchase ${productName}! You still have ${freeWalletCash} UAH in your wallet... It may be enough to buy something.. maybe. `);
+}
+else {
+	alert(`Your don't have enough money to purchase ${productName}! You even don't have anything left in your wallet... `);
+}
+;
+
